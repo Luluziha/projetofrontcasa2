@@ -1,9 +1,75 @@
+import "../App.css";
+import Light from "./Light";
+import Arduino from "./Arduino";
+import SerialMonitor from "./SerialMonitor";
+import { useState, useMemo, useCallback, useEffect } from "react";
+import HouseMapDay from "../assets/House_map.png";
+import HouseMapNight from "../assets/House_map_night.png";
+
 function Dashboard() {
-    return (
-      <div className="box-border p-4 min-h-screen min-w-screen bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-400 display: flex items:center">
-        HM
+  const [connection, setConnection] = useState(null);
+  const [isNight, setIsNight] = useState(false);
+  const [currentTime, setCurrentTime] = useState(new Date());
+
+  const handleSerialData = useCallback((data) => {
+    setIsNight(data);
+  }, []);
+
+  useEffect(() => {
+    const timerId = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+    return () => clearInterval(timerId);
+  }, []);
+
+  const formattedTime = useMemo(() => {
+    return currentTime.toLocaleTimeString("pt-BR", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    });
+  }, [currentTime]);
+
+  const appClasses = isNight ? "App dark-mode" : "App";
+  const mapImage = isNight ? HouseMapNight : HouseMapDay;
+  const statusText = isNight ? "Boa Noite 🌙" : "Bom Dia ☀️";
+
+  return (
+    <div className={appClasses}>
+      {connection && (
+        <SerialMonitor
+          connection={connection}
+          onDataReceived={handleSerialData}
+        />
+      )}
+
+      <header className="App-header">
+        <p className="header-title">Interface da Casa Automática</p>
+        <div className="status-bar">
+          <p className="status-text">{statusText}</p>
+          <p className="time-text">{formattedTime}</p>
+        </div>
+      </header>
+
+      <div className="controls">
+        <Arduino onConnect={setConnection} connection={connection} />
+        {connection && (
+          <p className="connection-status">✅ Arduino conectado!</p>
+        )}
       </div>
-    );
-  }
-  
-  export default Dashboard;
+
+      <div
+        className="house-container"
+        style={{ backgroundImage: `url(${mapImage})` }}
+      >
+        <div className="Light1"><Light id="a" connection={connection} /></div>
+        <div className="Light2"><Light id="s" connection={connection} /></div>
+        <div className="Light3"><Light id="d" connection={connection} /></div>
+        <div className="Light4"><Light id="f" connection={connection} /></div>
+        <div className="Light5"><Light id="g" connection={connection} /></div>
+      </div>
+    </div>
+  );
+}
+
+export default Dashboard;

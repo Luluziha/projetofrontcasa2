@@ -1,15 +1,74 @@
+import { Link } from "react-router-dom";
+
 export default function LoginScreen() {
-
   return (
-    <div className="box-border p-4 min-h-screen min-w-screen bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-400 display: flex items-center justify-center ">
-      <form id="loginForms" className="flex flex-col ">
+    <div className="min-h-screen min-w-screen flex items-center justify-center bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-400">
+      <div className="w-full max-w-sm p-6">
+        <h1 className="text-white text-2xl font-bold text-center mb-8">
+          Bem-Vindo ao APP da Casa Inteligente
+        </h1>
 
-        <label className="text-stone-50">Usuário</label>
-        <input className="w-50 h-10 bg-gray-50 border border-gray-900 rounded-sm mb-4" />
-        <label className="text-stone-50">Senha</label>
-        <input className="w-50 h-10 bg-gray-50 border border-gray-900 rounded-sm mb-4" type="password" />
-        <button className="text-stone-50">Entrar</button>
-      </form>
+        <form className="flex flex-col gap-4">
+          <div className="relative">
+            <span className="absolute inset-y-0 left-3 flex items-center text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
+                <path strokeLinecap="round" strokeLinejoin="round"
+                  d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975
+                     m11.963 0a9 9 0 1 0-11.963 0
+                     M15 9.75a3 3 0 1 1-6 0a3 3 0 0 1 6 0Z" />
+              </svg>
+            </span>
+
+            <input
+              type="text"
+              placeholder="Usuário"
+              className="w-full h-11 pl-10 bg-transparent border border-white rounded-md text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white"
+            />
+          </div>
+
+          <div className="relative">
+            <span className="absolute inset-y-0 left-3 flex items-center text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
+                <path strokeLinecap="round" strokeLinejoin="round"
+                  d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75
+                     m-.75 0h10.5a.75.75 0 0 1 .75.75v6
+                     a.75.75 0 0 1-.75.75H6.75
+                     a.75.75 0 0 1-.75-.75v-6
+                     a.75.75 0 0 1 .75-.75Z" />
+              </svg>
+            </span>
+
+            <input
+              type="password"
+              placeholder="Senha"
+              className="w-full h-11 pl-10 bg-transparent border border-white rounded-md text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white"
+            />
+          </div>
+
+          <button
+            type="button"
+            className="mt-4 h-11 border border-white rounded-md text-white font-semibold hover:bg-white hover:text-purple-600 transition shadow-lg shadow-cyan-500/50"
+          >
+            Entrar
+          </button>
+
+          <Link
+            to="/recuperar"
+            className="text-white text-lg text-center hover:underline"
+          >
+            Esqueceu a senha?
+          </Link>
+
+          <Link
+            to="/cadastro"
+            className="text-white text-lg text-center font-semibold hover:underline"
+          >
+            Criar conta
+          </Link>
+        </form>
+      </div>
     </div>
   );
 }
